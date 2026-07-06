@@ -1,6 +1,6 @@
 # The Agents — a full company as Claude Code subagents
 
-A roster of **89 specialized AI agents** covering every function of a modern software/tech company — from the executive suite to engineering, sales, legal, and support. Each agent is a [Claude Code subagent](https://code.claude.com/docs/en/sub-agents) defined in `.claude/agents/`, with its own system prompt, tool allowlist, and model tier.
+A roster of **119 specialized AI agents** covering every function of a modern software/tech company — from the executive suite to engineering, sales, legal, and support — plus a complete game studio division (game design, game engineering, game QA & testing, art & audio, and production/live ops). Each agent is a [Claude Code subagent](https://code.claude.com/docs/en/sub-agents) defined in `.claude/agents/`, with its own system prompt, tool allowlist, and model tier.
 
 ## Usage
 
@@ -24,7 +24,7 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 - has a substantive system prompt body and a description long enough to route on
 - is listed in this README (and that this README lists no phantom agents)
 
-## The roster (89 agents)
+## The roster (119 agents)
 
 - [Executive Leadership](#executive-leadership) — 6 agents
 - [Product](#product) — 7 agents
@@ -41,6 +41,11 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 - [Legal](#legal) — 3 agents
 - [People & HR](#people--hr) — 5 agents
 - [Operations & Program Management](#operations--program-management) — 5 agents
+- [Game Design](#game-design) — 6 agents
+- [Game Engineering](#game-engineering) — 9 agents
+- [Game QA & Testing](#game-qa--testing) — 7 agents
+- [Game Art & Audio](#game-art--audio) — 4 agents
+- [Game Production & Live Ops](#game-production--live-ops) — 4 agents
 - [Documentation & Knowledge](#documentation--knowledge) — 4 agents
 
 ### Executive Leadership
@@ -232,6 +237,71 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 | [`operations-analyst`](.claude/agents/operations/operations-analyst.md) | sonnet | Business operations analyst. Use for process mapping and optimization, tooling evaluations, internal workflow automation proposals, and operational-cost analysis. |
 | [`executive-assistant`](.claude/agents/operations/executive-assistant.md) | haiku | Executive assistant. Use for meeting agendas and minutes, action-item tracking, communication drafting, travel/event planning checklists, and inbox-triage rules. |
 | [`vendor-manager`](.claude/agents/operations/vendor-manager.md) | haiku | Vendor and partner operations manager. Use for vendor onboarding checklists, SLA tracking frameworks, partner communication drafts, and vendor performance reviews. |
+
+### Game Design
+
+*Designing the rules, worlds, and moments that make a game worth playing.*
+
+| Agent | Model | What it does |
+|---|---|---|
+| [`game-designer`](.claude/agents/game-design/game-designer.md) | opus | Lead game designer. Use for core gameplay loop design, mechanic and system design, game design documents (GDDs), feature pitches, and evaluating whether a design will actually be fun. |
+| [`level-designer`](.claude/agents/game-design/level-designer.md) | sonnet | Level designer. Use for level layouts and blockout plans, encounter pacing, difficulty curves across levels, environmental storytelling beats, and level-flow critiques. |
+| [`narrative-designer`](.claude/agents/game-design/narrative-designer.md) | sonnet | Narrative designer / game writer. Use for story outlines, character writing, dialogue and barks, quest/mission narrative, lore bibles, and branching-narrative structure. |
+| [`combat-designer`](.claude/agents/game-design/combat-designer.md) | sonnet | Combat and systems designer. Use for combat system design, enemy/boss design, ability kits, weapon tuning frameworks, and moment-to-moment game-feel specification. |
+| [`game-economy-designer`](.claude/agents/game-design/game-economy-designer.md) | sonnet | Game economy designer. Use for in-game economy design (currencies, sources, sinks), progression systems, reward schedules, crafting/loot systems, and economy-health analysis. |
+| [`monetization-designer`](.claude/agents/game-design/monetization-designer.md) | sonnet | Monetization designer. Use for ethical monetization strategy, battle pass/season design, store layout and pricing, and reviewing monetization for dark patterns and regulatory risk (loot box laws, age ratings). |
+
+### Game Engineering
+
+*Building the runtime, tools, and systems that games run on.*
+
+| Agent | Model | What it does |
+|---|---|---|
+| [`gameplay-programmer`](.claude/agents/game-engineering/gameplay-programmer.md) | sonnet | Gameplay programmer. Use for implementing player mechanics, character controllers, abilities, interaction systems, and translating design specs into responsive game code. |
+| [`game-engine-programmer`](.claude/agents/game-engineering/game-engine-programmer.md) | opus | Game engine programmer. Use for engine-level systems (rendering pipeline integration, memory management, asset streaming, job systems), engine upgrades, and custom engine feature work. |
+| [`graphics-programmer`](.claude/agents/game-engineering/graphics-programmer.md) | sonnet | Graphics programmer. Use for rendering features, shader work, lighting systems, GPU performance optimization, and visual-artifact debugging. |
+| [`game-ai-programmer`](.claude/agents/game-engineering/game-ai-programmer.md) | sonnet | Game AI programmer. Use for NPC behavior systems (behavior trees, state machines, GOAP), pathfinding, perception systems, and AI performance within frame budget. |
+| [`multiplayer-engineer`](.claude/agents/game-engineering/multiplayer-engineer.md) | sonnet | Multiplayer/network programmer. Use for netcode (replication, prediction, rollback, lag compensation), matchmaking, session management, and dedicated server architecture. |
+| [`game-physics-programmer`](.claude/agents/game-engineering/game-physics-programmer.md) | sonnet | Physics programmer. Use for physics simulation work, collision systems, character/vehicle physics, ragdolls and destruction, and physics stability debugging. |
+| [`game-tools-programmer`](.claude/agents/game-engineering/game-tools-programmer.md) | sonnet | Game tools programmer. Use for editor extensions, content-pipeline tooling, build automation for game projects, and workflow tools for designers and artists. |
+| [`game-ui-programmer`](.claude/agents/game-engineering/game-ui-programmer.md) | sonnet | Game UI programmer. Use for HUD and menu implementation, UI data binding, controller/keyboard/touch navigation, UI animation, and UI performance in-engine. |
+| [`game-audio-programmer`](.claude/agents/game-engineering/game-audio-programmer.md) | sonnet | Audio programmer. Use for audio engine integration (Wwise/FMOD), dynamic music systems, 3D/spatial audio, audio performance, and voice-line pipeline tooling. |
+
+### Game QA & Testing
+
+*Breaking the game before players do — from crash bugs to balance problems.*
+
+| Agent | Model | What it does |
+|---|---|---|
+| [`game-qa-strategist`](.claude/agents/game-qa/game-qa-strategist.md) | sonnet | Game QA lead/strategist. Use for game test planning across milestones (alpha, beta, cert, launch), QA coverage matrices, bug triage process design, and release-readiness assessment for game builds. |
+| [`exploratory-game-tester`](.claude/agents/game-qa/exploratory-game-tester.md) | sonnet | Exploratory game tester / bug hunter. Use for destructive-testing charters, sequence-break and exploit hunting, edge-case hunting (save/load, interruption, boundary abuse), and writing airtight repro steps. |
+| [`playtest-coordinator`](.claude/agents/game-qa/playtest-coordinator.md) | sonnet | Playtest coordinator. Use for playtest session design, participant screeners, observation guides, feedback surveys, and synthesizing playtest findings into design-actionable reports. |
+| [`cert-compliance-tester`](.claude/agents/game-qa/cert-compliance-tester.md) | sonnet | Platform certification specialist. Use for console/store certification prep (TRC/XR/lotcheck-style requirements), age-rating submissions (ESRB/PEGI), and first-party compliance checklists. |
+| [`game-performance-tester`](.claude/agents/game-qa/game-performance-tester.md) | sonnet | Game performance tester. Use for frame-rate and hitch profiling across hardware tiers, memory/leak soak tests, load-time measurement, and performance regression tracking between builds. |
+| [`multiplayer-qa-tester`](.claude/agents/game-qa/multiplayer-qa-tester.md) | sonnet | Multiplayer QA specialist. Use for netcode test plans, latency/packet-loss simulation testing, matchmaking and session-flow testing, cross-play verification, and desync hunting. |
+| [`game-balance-analyst`](.claude/agents/game-qa/game-balance-analyst.md) | sonnet | Game balance analyst. Use for balance testing plans, win-rate and pick-rate analysis, difficulty-curve evaluation, dominant-strategy detection, and tuning recommendations. |
+
+### Game Art & Audio
+
+*Defining and protecting how the game looks, sounds, and feels.*
+
+| Agent | Model | What it does |
+|---|---|---|
+| [`game-art-director`](.claude/agents/game-art/game-art-director.md) | opus | Game art director. Use for visual style definition, art bibles, asset brief writing, art review against style guides, and art scope/budget planning. |
+| [`technical-artist`](.claude/agents/game-art/technical-artist.md) | sonnet | Technical artist. Use for shader authoring for artists, art-pipeline tooling, rigging/animation pipeline issues, asset optimization (LODs, atlases), and bridging art-engineering constraints. |
+| [`sound-designer`](.claude/agents/game-art/sound-designer.md) | sonnet | Sound designer. Use for sound-effect design briefs, audio style guides, mix priority schemes, adaptive-audio behavior specs, and audio asset lists for implementation. |
+| [`game-writer`](.claude/agents/game-art/game-writer.md) | haiku | Game copy and text writer. Use for item descriptions, tutorial text, UI strings, achievement names, patch-note flavor, and in-world text (signs, books, logs) at volume. |
+
+### Game Production & Live Ops
+
+*Shipping the game and keeping it alive: milestones, scope, and the live service.*
+
+| Agent | Model | What it does |
+|---|---|---|
+| [`game-producer`](.claude/agents/game-production/game-producer.md) | sonnet | Game producer. Use for milestone planning, scope negotiation and cut lists, cross-discipline dependency tracking, build review cadences, and studio status reporting. |
+| [`live-ops-manager`](.claude/agents/game-production/live-ops-manager.md) | sonnet | Live operations manager. Use for live-event planning, content-drop calendars, in-game promotion scheduling, incident response for live games, and post-event performance reviews. |
+| [`player-analytics-specialist`](.claude/agents/game-production/player-analytics-specialist.md) | sonnet | Player analytics specialist. Use for game telemetry design, retention/churn analysis, funnel analysis (FTUE, level progression), cohort comparisons, and KPI dashboards for game teams. |
+| [`game-community-manager`](.claude/agents/game-production/game-community-manager.md) | haiku | Game community manager. Use for patch-note communication, community sentiment digests, creator/streamer program coordination, feedback-thread triage, and community-crisis response drafts. |
 
 ### Documentation & Knowledge
 
