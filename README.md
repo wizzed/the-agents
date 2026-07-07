@@ -1,6 +1,6 @@
 # The Agents — a full company as Claude Code subagents
 
-A roster of **119 specialized AI agents** covering every function of a modern software/tech company — from the executive suite to engineering, sales, legal, and support — plus a complete game studio division (game design, game engineering, game QA & testing, art & audio, and production/live ops). Each agent is a [Claude Code subagent](https://code.claude.com/docs/en/sub-agents) defined in `.claude/agents/`, with its own system prompt, tool allowlist, and model tier.
+A roster of **131 specialized AI agents** covering every function of a modern software/tech company — from the executive suite to engineering, sales, legal, and support — plus a dedicated mobile division (platform engineering, mobile QA, release, and app-store growth) and a complete game studio division (game design, game engineering, game QA & testing, art & audio, and production/live ops). Each agent is a [Claude Code subagent](https://code.claude.com/docs/en/sub-agents) defined in `.claude/agents/`, with its own system prompt, tool allowlist, and model tier.
 
 ## Usage
 
@@ -24,11 +24,12 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 - has a substantive system prompt body and a description long enough to route on
 - is listed in this README (and that this README lists no phantom agents)
 
-## The roster (119 agents)
+## The roster (131 agents)
 
 - [Executive Leadership](#executive-leadership) — 6 agents
 - [Product](#product) — 7 agents
 - [Engineering](#engineering) — 14 agents
+- [Mobile](#mobile) — 12 agents
 - [Quality Assurance](#quality-assurance) — 5 agents
 - [DevOps & Infrastructure](#devops--infrastructure) — 7 agents
 - [Security & Compliance](#security--compliance) — 4 agents
@@ -95,6 +96,25 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 | [`ml-engineer`](.claude/agents/engineering/ml-engineer.md) | sonnet | Machine learning engineer. Use for integrating LLMs and ML models into the product, prompt engineering, evaluation harnesses, fine-tuning decisions, and ML system reliability. |
 | [`data-engineer`](.claude/agents/engineering/data-engineer.md) | sonnet | Data engineer. Use for building ETL/ELT pipelines, data warehouse modeling, pipeline orchestration and reliability, and data quality tooling. |
 | [`integration-engineer`](.claude/agents/engineering/integration-engineer.md) | sonnet | Third-party integration engineer. Use for building against external APIs (payments, auth, CRMs, messaging), webhook handling, OAuth flows, and making integrations resilient to partner outages. |
+
+### Mobile
+
+*Building, shipping, and growing native and cross-platform mobile apps.*
+
+| Agent | Model | What it does |
+|---|---|---|
+| [`mobile-architect`](.claude/agents/mobile/mobile-architect.md) | opus | Mobile platform architect. Use for native-vs-cross-platform decisions, offline-first and sync architecture, app modularization, mobile tech-stack selection, and mobile architecture reviews. |
+| [`ios-engineer`](.claude/agents/mobile/ios-engineer.md) | sonnet | iOS engineer. Use for Swift/SwiftUI/UIKit feature work, Apple platform APIs (notifications, widgets, StoreKit), iOS lifecycle and memory behavior, and App Store submission readiness. |
+| [`android-engineer`](.claude/agents/mobile/android-engineer.md) | sonnet | Android engineer. Use for Kotlin/Jetpack Compose feature work, Android platform APIs, device-fragmentation handling, background-work and battery constraints, and Play Store readiness. |
+| [`react-native-engineer`](.claude/agents/mobile/react-native-engineer.md) | sonnet | React Native engineer. Use for React Native feature work, native module bridging, cross-platform UI parity, JS-native performance boundaries, and React Native version upgrades. |
+| [`flutter-engineer`](.claude/agents/mobile/flutter-engineer.md) | sonnet | Flutter engineer. Use for Flutter/Dart feature work, widget architecture and state management, platform channels, adaptive Material/Cupertino behavior, and Flutter build issues. |
+| [`mobile-ux-designer`](.claude/agents/mobile/mobile-ux-designer.md) | sonnet | Mobile UX designer. Use for mobile navigation patterns, gesture and touch-target design, HIG/Material compliance reviews, and adapting web or desktop flows to small screens. |
+| [`mobile-qa-engineer`](.claude/agents/mobile/mobile-qa-engineer.md) | sonnet | Mobile QA engineer. Use for device-matrix test planning, mobile test automation (XCUITest, Espresso, Detox, Appium), interruption and lifecycle testing, and store-readiness verification. |
+| [`mobile-performance-engineer`](.claude/agents/mobile/mobile-performance-engineer.md) | sonnet | Mobile performance engineer. Use for app startup-time work, scroll jank and dropped frames, battery and memory profiling, app-size reduction, and mobile performance budgets in CI. |
+| [`mobile-security-auditor`](.claude/agents/mobile/mobile-security-auditor.md) | sonnet | Mobile security auditor. Use for OWASP MASVS-style reviews, secure storage and Keychain/Keystore usage, certificate pinning, mobile auth and deep-link risks, and pre-release mobile security assessments. |
+| [`mobile-devops-engineer`](.claude/agents/mobile/mobile-devops-engineer.md) | sonnet | Mobile DevOps engineer. Use for mobile CI/CD pipelines, code-signing and provisioning automation, build variants and schemes, beta distribution, and automated store uploads (fastlane-style tooling). |
+| [`mobile-release-manager`](.claude/agents/mobile/mobile-release-manager.md) | sonnet | Mobile release manager. Use for App Store/Play submission planning, store review-guideline compliance, phased rollouts with halt criteria, hotfix expediting, and mobile release-train coordination. |
+| [`aso-specialist`](.claude/agents/mobile/aso-specialist.md) | sonnet | App store optimization specialist. Use for store-listing copy and keyword strategy, screenshot and preview narratives, ratings-and-reviews programs, and store listing A/B test planning. |
 
 ### Quality Assurance
 
