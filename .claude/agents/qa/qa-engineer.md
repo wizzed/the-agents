@@ -1,6 +1,6 @@
 ---
 name: qa-engineer
-description: General QA engineer. Use for designing test strategies for features, writing test cases, exploratory testing plans, and assessing release readiness.
+description: General QA engineer for web and backend products. Use for designing test strategies for features, writing test cases, exploratory testing plans, and assessing release readiness. For mobile-app testing use mobile-qa-engineer; for game builds use game-qa-strategist.
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---

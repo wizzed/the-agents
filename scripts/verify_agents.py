@@ -9,11 +9,13 @@ Checks, per file:
   - model is one of: haiku, sonnet, opus
   - every declared tool is a known Claude Code tool
   - description is substantive (>= 80 chars) so automatic delegation can route on it
+  - description contains no ': ' sequence, which would break strict-YAML loaders
   - system prompt body is substantive (>= 400 chars) and contains the expected sections
 
 Roster-level checks:
   - README.md links every agent exactly once and lists no phantom agents
   - README's advertised roster count matches reality
+  - every README roster row's link path, model, and description match the agent file
 
 Exits 0 with a summary on success, 1 with per-file errors otherwise.
 """
@@ -89,6 +91,9 @@ def verify_file(path):
 
     if len(fm.get("description", "")) < 80:
         errors.append("description too short (< 80 chars) for reliable delegation")
+    if ": " in fm.get("description", ""):
+        errors.append("description contains ': ' — invalid as an unquoted YAML "
+                      "scalar; rephrase without the colon")
 
     if len(body.strip()) < 400:
         errors.append("system prompt body too short (< 400 chars)")
@@ -96,7 +101,7 @@ def verify_file(path):
         if section not in body:
             errors.append(f"missing section: {section!r}")
 
-    return name, errors
+    return name, fm, errors
 
 
 def main():
@@ -109,14 +114,16 @@ def main():
 
     failures = 0
     seen = {}
+    frontmatter = {}
     for path in sorted(files):
         rel = os.path.relpath(path, REPO)
-        name, errors = verify_file(path)
+        name, fm, errors = verify_file(path)
         if name:
             if name in seen:
                 errors.append(f"duplicate agent name (also in {seen[name]})")
             else:
                 seen[name] = rel
+                frontmatter[name] = fm
         if errors:
             failures += 1
             print(f"FAIL {rel}")
@@ -139,6 +146,26 @@ def main():
         if m and int(m.group(1)) != len(seen):
             readme_errors.append(
                 f"README claims {m.group(1)} agents but roster has {len(seen)}")
+        # Every roster-table row must mirror the agent file it links to.
+        row_re = re.compile(
+            r"^\| \[`([a-z0-9-]+)`\]\(([^)]+)\) \| (\w+) \| (.*?) \|$",
+            re.MULTILINE)
+        for row_name, row_path, row_model, row_desc in row_re.findall(readme):
+            fm = frontmatter.get(row_name)
+            if fm is None:
+                continue  # phantom rows are reported above
+            if row_path != seen[row_name]:
+                readme_errors.append(
+                    f"README row for {row_name} links {row_path}, "
+                    f"file is at {seen[row_name]}")
+            if row_model != fm.get("model"):
+                readme_errors.append(
+                    f"README row for {row_name} says model {row_model}, "
+                    f"file says {fm.get('model')}")
+            if row_desc != fm.get("description"):
+                readme_errors.append(
+                    f"README row for {row_name} has a stale description "
+                    f"(does not match the agent file)")
     else:
         readme_errors.append("README.md not found")
 

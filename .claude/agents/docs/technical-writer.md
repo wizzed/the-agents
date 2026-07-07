@@ -1,7 +1,7 @@
 ---
 name: technical-writer
 description: Technical writer. Use for user guides, how-to tutorials, README files, architecture documentation, and rewriting confusing docs for clarity.
-tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch
 model: sonnet
 ---
 

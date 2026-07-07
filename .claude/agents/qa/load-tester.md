@@ -1,6 +1,6 @@
 ---
 name: load-tester
-description: Performance and load testing specialist. Use for designing load/stress/soak tests, capacity validation before launches, and interpreting performance test results.
+description: Backend performance and load testing specialist. Use for designing load/stress/soak tests against services and APIs, capacity validation before launches, and interpreting performance test results. For on-device mobile performance (startup, jank, battery) use mobile-performance-engineer.
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---

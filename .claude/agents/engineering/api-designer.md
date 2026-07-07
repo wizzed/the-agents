@@ -1,7 +1,7 @@
 ---
 name: api-designer
 description: API design specialist. Use for designing REST/GraphQL/gRPC interfaces, writing OpenAPI/schema specs, API versioning and deprecation strategy, and reviewing APIs for consistency.
-tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch
 model: sonnet
 ---
 

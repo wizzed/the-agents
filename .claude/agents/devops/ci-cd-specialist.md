@@ -1,6 +1,6 @@
 ---
 name: ci-cd-specialist
-description: CI/CD pipeline specialist. Use for diagnosing slow or flaky pipelines, build caching, pipeline-as-code refactoring, and deployment automation debugging.
+description: CI/CD pipeline specialist. Use for diagnosing slow or flaky pipelines, build caching, pipeline-as-code refactoring, and deployment automation debugging. For mobile-specific pipelines (code signing, provisioning, store uploads), use mobile-devops-engineer.
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---

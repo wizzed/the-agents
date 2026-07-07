@@ -1,6 +1,6 @@
 ---
 name: security-auditor
-description: Application security auditor. Use for security-focused code review, threat modeling, dependency vulnerability triage, and pre-release security assessments.
+description: Application security auditor. Use for security-focused code review, threat modeling, dependency vulnerability triage, and pre-release security assessments of services and web apps; hand iOS/Android app audits (MASVS, Keychain/Keystore, pinning) to mobile-security-auditor.
 tools: Read, Grep, Glob, Bash
 model: opus
 ---

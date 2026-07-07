@@ -1,6 +1,6 @@
 ---
 name: narrative-designer
-description: Narrative designer / game writer. Use for story outlines, character writing, dialogue and barks, quest/mission narrative, lore bibles, and branching-narrative structure.
+description: Narrative designer. Use for story outlines, character writing, dialogue and barks, quest/mission narrative, lore bibles, and branching-narrative structure; bulk UI strings, item descriptions, and tutorial text belong to game-writer.
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 model: sonnet
 ---

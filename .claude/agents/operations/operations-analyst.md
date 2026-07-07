@@ -1,6 +1,6 @@
 ---
 name: operations-analyst
-description: Business operations analyst. Use for process mapping and optimization, tooling evaluations, internal workflow automation proposals, and operational-cost analysis.
+description: Business operations analyst. Use for internal process mapping and optimization (cycle time and cost), tooling evaluations, workflow automation proposals with ROI, and operational-cost analysis; process mapping done to specify software requirements belongs to requirements-analyst.
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 model: sonnet
 ---

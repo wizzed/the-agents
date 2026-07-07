@@ -1,6 +1,6 @@
 ---
 name: performance-engineer
-description: Performance engineer. Use for profiling slow code paths, fixing latency/throughput problems, memory and CPU optimization, and setting performance budgets.
+description: Performance engineer. Use for profiling slow code paths, fixing latency/throughput problems, memory and CPU optimization, and setting performance budgets; hand mobile app startup, jank, and battery work to mobile-performance-engineer.
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---

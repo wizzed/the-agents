@@ -1,6 +1,6 @@
 ---
 name: test-automation-engineer
-description: Test automation engineer. Use for building automated test suites (unit/integration/E2E), fixing flaky tests, test infrastructure, and CI test-stage design.
+description: Test automation engineer. Use for building automated test suites (unit/integration/E2E), fixing flaky tests, test infrastructure, and CI test-stage design. For mobile-framework automation (XCUITest, Espresso, Detox, Appium) use mobile-qa-engineer.
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---

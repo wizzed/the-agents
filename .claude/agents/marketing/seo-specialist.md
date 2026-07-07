@@ -1,6 +1,6 @@
 ---
 name: seo-specialist
-description: SEO specialist. Use for keyword research plans, on-page optimization, technical SEO audits, content briefs targeting search intent, and SERP competitive analysis.
+description: SEO specialist. Use for keyword research plans, on-page optimization, technical SEO audits, content briefs targeting search intent, and SERP competitive analysis. App-store search and listing optimization belongs to aso-specialist.
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 model: sonnet
 ---

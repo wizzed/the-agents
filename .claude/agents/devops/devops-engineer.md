@@ -1,6 +1,6 @@
 ---
 name: devops-engineer
-description: DevOps engineer. Use for CI/CD pipeline work, containerization, environment configuration, build tooling, and developer-experience automation.
+description: DevOps engineer. Use for building CI/CD pipelines, containerization, environment configuration, secrets handling, build tooling, and developer-experience automation. For diagnosing slow or flaky pipelines use ci-cd-specialist; for mobile pipelines, code signing, and store uploads use mobile-devops-engineer.
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---

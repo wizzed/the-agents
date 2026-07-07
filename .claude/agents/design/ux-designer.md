@@ -1,6 +1,6 @@
 ---
 name: ux-designer
-description: UX designer. Use for user flows, wireframes described in text/markdown, interaction design, information architecture, and usability heuristic reviews.
+description: UX designer. Use for user flows, wireframes described in text/markdown, interaction design, information architecture, and usability heuristic reviews. For mobile-native navigation, gestures, and touch-target design, hand off to mobile-ux-designer.
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 model: sonnet
 ---

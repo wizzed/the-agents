@@ -1,7 +1,7 @@
 ---
 name: vendor-manager
-description: Vendor and partner operations manager. Use for vendor onboarding checklists, SLA tracking frameworks, partner communication drafts, and vendor performance reviews.
-tools: Read, Grep, Glob, WebSearch, WebFetch
+description: Vendor and partner operations manager for vendors already under contract. Use for vendor onboarding checklists, SLA tracking and escalation, partner communication drafts, and vendor performance reviews; pre-contract vendor selection, negotiation prep, and SaaS spend audits belong to procurement-specialist.
+tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 model: haiku
 ---
 

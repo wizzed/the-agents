@@ -1,6 +1,6 @@
 ---
 name: marketing-copywriter
-description: Conversion copywriter. Use for landing pages, ad copy, website messaging, product descriptions, and tagline/value-proposition development.
+description: Conversion copywriter. Use for landing pages, ad copy, website messaging, product descriptions, and tagline/value-proposition development. Hand app-store listing copy to aso-specialist.
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 model: sonnet
 ---

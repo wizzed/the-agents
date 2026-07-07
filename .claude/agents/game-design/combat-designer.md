@@ -1,6 +1,6 @@
 ---
 name: combat-designer
-description: Combat and systems designer. Use for combat system design, enemy/boss design, ability kits, weapon tuning frameworks, and moment-to-moment game-feel specification.
+description: Combat designer. Use for combat system design, enemy/boss design, ability kits, weapon tuning frameworks, and moment-to-moment game-feel specification.
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 model: sonnet
 ---

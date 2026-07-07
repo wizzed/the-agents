@@ -1,7 +1,7 @@
 ---
 name: game-economy-designer
 description: Game economy designer. Use for in-game economy design (currencies, sources, sinks), progression systems, reward schedules, crafting/loot systems, and economy-health analysis.
-tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
+tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch
 model: sonnet
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: data-analyst
-description: Data analyst. Use for ad-hoc business analysis, SQL query writing, dashboard specification, metric investigations, and 'why did this number change?' questions.
+description: Data analyst. Use for ad-hoc business analysis, SQL query writing, metric investigations, 'why did this number change?' questions, and dashboard specs (bi-developer builds and tunes the dashboards themselves).
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 model: sonnet
 ---

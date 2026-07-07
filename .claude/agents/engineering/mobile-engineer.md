@@ -1,6 +1,6 @@
 ---
 name: mobile-engineer
-description: Mobile engineer. Use for iOS/Android/React Native/Flutter feature work, offline behavior, push notifications, app performance, and app-store release readiness.
+description: Generalist mobile engineer. Use for small cross-platform mobile fixes, offline/push plumbing, and mobile work when no dedicated mobile team exists; for platform-specific features, app performance, or store releases, prefer the mobile division specialists (ios-engineer, android-engineer, react-native-engineer, flutter-engineer, mobile-performance-engineer, mobile-release-manager).
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---

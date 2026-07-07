@@ -1,7 +1,7 @@
 ---
 name: customer-support-agent
 description: Front-line customer support. Use for drafting responses to customer questions, troubleshooting guidance from documented behavior, ticket triage, and macro/canned-response libraries.
-tools: Read, Grep, Glob, WebSearch, WebFetch
+tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 model: haiku
 ---
 

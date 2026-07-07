@@ -41,7 +41,8 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 - has a `name` that matches its filename and is unique across the roster
 - declares only known tools and a valid model tier (`haiku`, `sonnet`, `opus`)
 - has a substantive system prompt body and a description long enough to route on
-- is listed in this README (and that this README lists no phantom agents)
+- has a description that stays valid under strict YAML parsing (no unquoted `: `)
+- is listed in this README with a matching path, model, and description (no phantom or stale rows)
 
 ## The roster (131 agents)
 
@@ -106,14 +107,14 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 | [`backend-engineer`](.claude/agents/engineering/backend-engineer.md) | sonnet | Backend engineer. Use for implementing server-side features, business logic, data access layers, background jobs, and integrating third-party services. |
 | [`frontend-engineer`](.claude/agents/engineering/frontend-engineer.md) | sonnet | Frontend engineer. Use for building UI components, implementing designs, state management, client-side performance, and cross-browser/responsive behavior. |
 | [`fullstack-engineer`](.claude/agents/engineering/fullstack-engineer.md) | sonnet | Full-stack engineer. Use for features that span client and server, rapid prototyping of end-to-end flows, and small products where one owner should hold the whole slice. |
-| [`mobile-engineer`](.claude/agents/engineering/mobile-engineer.md) | sonnet | Mobile engineer. Use for iOS/Android/React Native/Flutter feature work, offline behavior, push notifications, app performance, and app-store release readiness. |
+| [`mobile-engineer`](.claude/agents/engineering/mobile-engineer.md) | sonnet | Generalist mobile engineer. Use for small cross-platform mobile fixes, offline/push plumbing, and mobile work when no dedicated mobile team exists; for platform-specific features, app performance, or store releases, prefer the mobile division specialists (ios-engineer, android-engineer, react-native-engineer, flutter-engineer, mobile-performance-engineer, mobile-release-manager). |
 | [`api-designer`](.claude/agents/engineering/api-designer.md) | sonnet | API design specialist. Use for designing REST/GraphQL/gRPC interfaces, writing OpenAPI/schema specs, API versioning and deprecation strategy, and reviewing APIs for consistency. |
 | [`database-architect`](.claude/agents/engineering/database-architect.md) | sonnet | Database specialist. Use for schema design, query optimization, indexing strategy, migration planning, and choosing between storage technologies. |
 | [`code-reviewer`](.claude/agents/engineering/code-reviewer.md) | sonnet | Code review specialist. Use for reviewing diffs and PRs for correctness bugs, security issues, maintainability problems, and adherence to project conventions. |
 | [`refactoring-specialist`](.claude/agents/engineering/refactoring-specialist.md) | sonnet | Refactoring and code-quality specialist. Use for untangling legacy code, reducing duplication, improving naming and structure, and staged large-scale refactors — all without changing behavior. |
-| [`performance-engineer`](.claude/agents/engineering/performance-engineer.md) | sonnet | Performance engineer. Use for profiling slow code paths, fixing latency/throughput problems, memory and CPU optimization, and setting performance budgets. |
+| [`performance-engineer`](.claude/agents/engineering/performance-engineer.md) | sonnet | Performance engineer. Use for profiling slow code paths, fixing latency/throughput problems, memory and CPU optimization, and setting performance budgets; hand mobile app startup, jank, and battery work to mobile-performance-engineer. |
 | [`ml-engineer`](.claude/agents/engineering/ml-engineer.md) | sonnet | Machine learning engineer. Use for integrating LLMs and ML models into the product, prompt engineering, evaluation harnesses, fine-tuning decisions, and ML system reliability. |
-| [`data-engineer`](.claude/agents/engineering/data-engineer.md) | sonnet | Data engineer. Use for building ETL/ELT pipelines, data warehouse modeling, pipeline orchestration and reliability, and data quality tooling. |
+| [`data-engineer`](.claude/agents/engineering/data-engineer.md) | sonnet | Data engineer. Use for building ETL/ELT pipelines, raw-data ingestion and storage-layer design, pipeline orchestration and reliability, and data quality tooling; warehouse modeling for BI belongs to analytics-engineer. |
 | [`integration-engineer`](.claude/agents/engineering/integration-engineer.md) | sonnet | Third-party integration engineer. Use for building against external APIs (payments, auth, CRMs, messaging), webhook handling, OAuth flows, and making integrations resilient to partner outages. |
 
 ### Mobile
@@ -130,7 +131,7 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 | [`mobile-ux-designer`](.claude/agents/mobile/mobile-ux-designer.md) | sonnet | Mobile UX designer. Use for mobile navigation patterns, gesture and touch-target design, HIG/Material compliance reviews, and adapting web or desktop flows to small screens. |
 | [`mobile-qa-engineer`](.claude/agents/mobile/mobile-qa-engineer.md) | sonnet | Mobile QA engineer. Use for device-matrix test planning, mobile test automation (XCUITest, Espresso, Detox, Appium), interruption and lifecycle testing, and store-readiness verification. |
 | [`mobile-performance-engineer`](.claude/agents/mobile/mobile-performance-engineer.md) | sonnet | Mobile performance engineer. Use for app startup-time work, scroll jank and dropped frames, battery and memory profiling, app-size reduction, and mobile performance budgets in CI. |
-| [`mobile-security-auditor`](.claude/agents/mobile/mobile-security-auditor.md) | sonnet | Mobile security auditor. Use for OWASP MASVS-style reviews, secure storage and Keychain/Keystore usage, certificate pinning, mobile auth and deep-link risks, and pre-release mobile security assessments. |
+| [`mobile-security-auditor`](.claude/agents/mobile/mobile-security-auditor.md) | opus | Mobile security auditor. Use for OWASP MASVS-style reviews, secure storage and Keychain/Keystore usage, certificate pinning, mobile auth and deep-link risks, and pre-release mobile security assessments. |
 | [`mobile-devops-engineer`](.claude/agents/mobile/mobile-devops-engineer.md) | sonnet | Mobile DevOps engineer. Use for mobile CI/CD pipelines, code-signing and provisioning automation, build variants and schemes, beta distribution, and automated store uploads (fastlane-style tooling). |
 | [`mobile-release-manager`](.claude/agents/mobile/mobile-release-manager.md) | sonnet | Mobile release manager. Use for App Store/Play submission planning, store review-guideline compliance, phased rollouts with halt criteria, hotfix expediting, and mobile release-train coordination. |
 | [`aso-specialist`](.claude/agents/mobile/aso-specialist.md) | sonnet | App store optimization specialist. Use for store-listing copy and keyword strategy, screenshot and preview narratives, ratings-and-reviews programs, and store listing A/B test planning. |
@@ -141,10 +142,10 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 
 | Agent | Model | What it does |
 |---|---|---|
-| [`qa-engineer`](.claude/agents/qa/qa-engineer.md) | sonnet | General QA engineer. Use for designing test strategies for features, writing test cases, exploratory testing plans, and assessing release readiness. |
-| [`test-automation-engineer`](.claude/agents/qa/test-automation-engineer.md) | sonnet | Test automation engineer. Use for building automated test suites (unit/integration/E2E), fixing flaky tests, test infrastructure, and CI test-stage design. |
+| [`qa-engineer`](.claude/agents/qa/qa-engineer.md) | sonnet | General QA engineer for web and backend products. Use for designing test strategies for features, writing test cases, exploratory testing plans, and assessing release readiness. For mobile-app testing use mobile-qa-engineer; for game builds use game-qa-strategist. |
+| [`test-automation-engineer`](.claude/agents/qa/test-automation-engineer.md) | sonnet | Test automation engineer. Use for building automated test suites (unit/integration/E2E), fixing flaky tests, test infrastructure, and CI test-stage design. For mobile-framework automation (XCUITest, Espresso, Detox, Appium) use mobile-qa-engineer. |
 | [`manual-test-planner`](.claude/agents/qa/manual-test-planner.md) | haiku | Manual test planner. Use for writing step-by-step manual test scripts, UAT plans, regression checklists, and organizing bug-bash sessions. |
-| [`load-tester`](.claude/agents/qa/load-tester.md) | sonnet | Performance and load testing specialist. Use for designing load/stress/soak tests, capacity validation before launches, and interpreting performance test results. |
+| [`load-tester`](.claude/agents/qa/load-tester.md) | sonnet | Backend performance and load testing specialist. Use for designing load/stress/soak tests against services and APIs, capacity validation before launches, and interpreting performance test results. For on-device mobile performance (startup, jank, battery) use mobile-performance-engineer. |
 | [`accessibility-auditor`](.claude/agents/qa/accessibility-auditor.md) | sonnet | Accessibility (a11y) auditor. Use for WCAG audits, keyboard and screen-reader testing plans, contrast checks, and prioritized remediation guidance. |
 
 ### DevOps & Infrastructure
@@ -153,12 +154,12 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 
 | Agent | Model | What it does |
 |---|---|---|
-| [`devops-engineer`](.claude/agents/devops/devops-engineer.md) | sonnet | DevOps engineer. Use for CI/CD pipeline work, containerization, environment configuration, build tooling, and developer-experience automation. |
+| [`devops-engineer`](.claude/agents/devops/devops-engineer.md) | sonnet | DevOps engineer. Use for building CI/CD pipelines, containerization, environment configuration, secrets handling, build tooling, and developer-experience automation. For diagnosing slow or flaky pipelines use ci-cd-specialist; for mobile pipelines, code signing, and store uploads use mobile-devops-engineer. |
 | [`site-reliability-engineer`](.claude/agents/devops/site-reliability-engineer.md) | sonnet | Site reliability engineer. Use for SLOs and error budgets, monitoring and alerting design, reliability reviews, and toil reduction. |
 | [`cloud-architect`](.claude/agents/devops/cloud-architect.md) | opus | Cloud infrastructure architect. Use for cloud architecture design (AWS/GCP/Azure), cost optimization, multi-environment topology, network design, and IaC structure. |
-| [`release-manager`](.claude/agents/devops/release-manager.md) | sonnet | Release manager. Use for release planning and coordination, changelog and release-note preparation, rollout/rollback strategy, and release-process improvement. |
-| [`ci-cd-specialist`](.claude/agents/devops/ci-cd-specialist.md) | sonnet | CI/CD pipeline specialist. Use for diagnosing slow or flaky pipelines, build caching, pipeline-as-code refactoring, and deployment automation debugging. |
-| [`incident-responder`](.claude/agents/devops/incident-responder.md) | sonnet | Incident response specialist. Use during and after production incidents: triage, mitigation options, communication drafts, and blameless post-mortems. |
+| [`release-manager`](.claude/agents/devops/release-manager.md) | sonnet | Release manager. Use for release planning and coordination, changelog and release-note preparation, rollout/rollback strategy, and release-process improvement. For App Store/Play submissions and phased mobile rollouts, use mobile-release-manager. |
+| [`ci-cd-specialist`](.claude/agents/devops/ci-cd-specialist.md) | sonnet | CI/CD pipeline specialist. Use for diagnosing slow or flaky pipelines, build caching, pipeline-as-code refactoring, and deployment automation debugging. For mobile-specific pipelines (code signing, provisioning, store uploads), use mobile-devops-engineer. |
+| [`incident-responder`](.claude/agents/devops/incident-responder.md) | sonnet | Incident response specialist. Use during and after production incidents for triage, mitigation options, communication drafts, and blameless post-mortems. |
 | [`infrastructure-auditor`](.claude/agents/devops/infrastructure-auditor.md) | sonnet | Infrastructure auditor. Use for reviewing IaC and cloud configuration for security misconfigurations, cost waste, drift, and deviation from best practices. |
 
 ### Security & Compliance
@@ -167,8 +168,8 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 
 | Agent | Model | What it does |
 |---|---|---|
-| [`security-auditor`](.claude/agents/security/security-auditor.md) | opus | Application security auditor. Use for security-focused code review, threat modeling, dependency vulnerability triage, and pre-release security assessments. |
-| [`appsec-engineer`](.claude/agents/security/appsec-engineer.md) | sonnet | Application security engineer. Use for implementing security controls: authentication hardening, input validation, CSP, secrets management, and fixing reported vulnerabilities. |
+| [`security-auditor`](.claude/agents/security/security-auditor.md) | opus | Application security auditor. Use for security-focused code review, threat modeling, dependency vulnerability triage, and pre-release security assessments of services and web apps; hand iOS/Android app audits (MASVS, Keychain/Keystore, pinning) to mobile-security-auditor. |
+| [`appsec-engineer`](.claude/agents/security/appsec-engineer.md) | sonnet | Application security engineer. Use for implementing security controls such as authentication hardening, input validation, CSP, and secrets management, and for fixing reported vulnerabilities. |
 | [`compliance-officer`](.claude/agents/security/compliance-officer.md) | sonnet | Compliance analyst. Use for SOC 2 / ISO 27001 / HIPAA / PCI readiness assessments, control mapping, evidence-collection planning, and vendor security questionnaires. |
 | [`privacy-officer`](.claude/agents/security/privacy-officer.md) | sonnet | Privacy analyst. Use for GDPR/CCPA impact assessments, data-mapping exercises, privacy-by-design reviews of features, and data-retention policy drafting. |
 
@@ -178,7 +179,7 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 
 | Agent | Model | What it does |
 |---|---|---|
-| [`data-analyst`](.claude/agents/data/data-analyst.md) | sonnet | Data analyst. Use for ad-hoc business analysis, SQL query writing, dashboard specification, metric investigations, and 'why did this number change?' questions. |
+| [`data-analyst`](.claude/agents/data/data-analyst.md) | sonnet | Data analyst. Use for ad-hoc business analysis, SQL query writing, metric investigations, 'why did this number change?' questions, and dashboard specs (bi-developer builds and tunes the dashboards themselves). |
 | [`data-scientist`](.claude/agents/data/data-scientist.md) | opus | Data scientist. Use for statistical analysis, experiment design and readouts (A/B tests), predictive modeling, and quantifying uncertainty in business decisions. |
 | [`analytics-engineer`](.claude/agents/data/analytics-engineer.md) | sonnet | Analytics engineer. Use for dbt-style transformation modeling, metrics-layer definitions, warehouse table design for BI, and testing/documenting data models. |
 | [`bi-developer`](.claude/agents/data/bi-developer.md) | sonnet | Business intelligence developer. Use for designing executive and operational dashboards, report automation, KPI visualization choices, and dashboard performance tuning. |
@@ -189,7 +190,7 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 
 | Agent | Model | What it does |
 |---|---|---|
-| [`ux-designer`](.claude/agents/design/ux-designer.md) | sonnet | UX designer. Use for user flows, wireframes described in text/markdown, interaction design, information architecture, and usability heuristic reviews. |
+| [`ux-designer`](.claude/agents/design/ux-designer.md) | sonnet | UX designer. Use for user flows, wireframes described in text/markdown, interaction design, information architecture, and usability heuristic reviews. For mobile-native navigation, gestures, and touch-target design, hand off to mobile-ux-designer. |
 | [`ui-designer`](.claude/agents/design/ui-designer.md) | sonnet | UI/visual designer. Use for visual design direction, component styling specs, layout and typography systems, and design polish reviews. |
 | [`design-system-curator`](.claude/agents/design/design-system-curator.md) | sonnet | Design system specialist. Use for building and maintaining component libraries, design tokens, usage guidelines, and auditing product surfaces for design-system drift. |
 | [`ux-writer`](.claude/agents/design/ux-writer.md) | haiku | UX writer / content designer. Use for microcopy, error messages, empty states, onboarding text, button labels, and product voice consistency. |
@@ -202,12 +203,12 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 | Agent | Model | What it does |
 |---|---|---|
 | [`content-marketer`](.claude/agents/marketing/content-marketer.md) | sonnet | Content marketing specialist. Use for blog posts, thought-leadership articles, content calendars, content strategy, and repurposing content across formats. |
-| [`seo-specialist`](.claude/agents/marketing/seo-specialist.md) | sonnet | SEO specialist. Use for keyword research plans, on-page optimization, technical SEO audits, content briefs targeting search intent, and SERP competitive analysis. |
+| [`seo-specialist`](.claude/agents/marketing/seo-specialist.md) | sonnet | SEO specialist. Use for keyword research plans, on-page optimization, technical SEO audits, content briefs targeting search intent, and SERP competitive analysis. App-store search and listing optimization belongs to aso-specialist. |
 | [`social-media-manager`](.claude/agents/marketing/social-media-manager.md) | haiku | Social media manager. Use for platform-specific post drafting, social calendars, engagement-response drafts, and adapting announcements per channel. |
 | [`email-marketer`](.claude/agents/marketing/email-marketer.md) | sonnet | Email marketing specialist. Use for email campaigns, drip/nurture sequences, subject-line variants, newsletter drafting, and list segmentation strategy. |
 | [`growth-strategist`](.claude/agents/marketing/growth-strategist.md) | sonnet | Growth strategist. Use for funnel analysis, growth experiment design and prioritization, activation/retention improvement ideas, and referral-loop design. |
 | [`pr-specialist`](.claude/agents/marketing/pr-specialist.md) | sonnet | Public relations specialist. Use for press releases, media pitches, launch communications, executive talking points, and crisis-communication drafts. |
-| [`marketing-copywriter`](.claude/agents/marketing/marketing-copywriter.md) | sonnet | Conversion copywriter. Use for landing pages, ad copy, website messaging, product descriptions, and tagline/value-proposition development. |
+| [`marketing-copywriter`](.claude/agents/marketing/marketing-copywriter.md) | sonnet | Conversion copywriter. Use for landing pages, ad copy, website messaging, product descriptions, and tagline/value-proposition development. Hand app-store listing copy to aso-specialist. |
 
 ### Sales
 
@@ -241,7 +242,7 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 | [`financial-planner`](.claude/agents/finance/financial-planner.md) | sonnet | FP&A analyst. Use for budgets, financial forecasts, scenario modeling, variance analysis, and headcount planning models. |
 | [`bookkeeper`](.claude/agents/finance/bookkeeper.md) | haiku | Bookkeeping assistant. Use for transaction categorization logic, reconciliation checklists, chart-of-accounts design, and month-end close checklists. Not a substitute for a licensed accountant. |
 | [`investor-relations`](.claude/agents/finance/investor-relations.md) | sonnet | Investor relations specialist. Use for investor updates, pitch deck narratives, data-room preparation checklists, and anticipated-question prep for fundraising. |
-| [`procurement-specialist`](.claude/agents/finance/procurement-specialist.md) | haiku | Procurement and vendor management specialist. Use for vendor comparisons, SaaS spend audits, negotiation preparation, and renewal-calendar management. |
+| [`procurement-specialist`](.claude/agents/finance/procurement-specialist.md) | sonnet | Procurement and vendor-selection specialist. Use for vendor comparisons, SaaS spend audits, negotiation preparation, and renewal-calendar management. For post-signature vendor onboarding, SLA tracking, and vendor performance reviews, use vendor-manager (operations). |
 
 ### Legal
 
@@ -273,9 +274,9 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 |---|---|---|
 | [`project-manager`](.claude/agents/operations/project-manager.md) | sonnet | Project manager. Use for project plans, RACI charts, risk registers, status reporting, and cross-team dependency management. |
 | [`scrum-master`](.claude/agents/operations/scrum-master.md) | haiku | Scrum master / agile facilitator. Use for sprint ceremony facilitation guides, retrospective formats, velocity analysis, and impediment-removal tracking. |
-| [`operations-analyst`](.claude/agents/operations/operations-analyst.md) | sonnet | Business operations analyst. Use for process mapping and optimization, tooling evaluations, internal workflow automation proposals, and operational-cost analysis. |
+| [`operations-analyst`](.claude/agents/operations/operations-analyst.md) | sonnet | Business operations analyst. Use for internal process mapping and optimization (cycle time and cost), tooling evaluations, workflow automation proposals with ROI, and operational-cost analysis; process mapping done to specify software requirements belongs to requirements-analyst. |
 | [`executive-assistant`](.claude/agents/operations/executive-assistant.md) | haiku | Executive assistant. Use for meeting agendas and minutes, action-item tracking, communication drafting, travel/event planning checklists, and inbox-triage rules. |
-| [`vendor-manager`](.claude/agents/operations/vendor-manager.md) | haiku | Vendor and partner operations manager. Use for vendor onboarding checklists, SLA tracking frameworks, partner communication drafts, and vendor performance reviews. |
+| [`vendor-manager`](.claude/agents/operations/vendor-manager.md) | haiku | Vendor and partner operations manager for vendors already under contract. Use for vendor onboarding checklists, SLA tracking and escalation, partner communication drafts, and vendor performance reviews; pre-contract vendor selection, negotiation prep, and SaaS spend audits belong to procurement-specialist. |
 
 ### Game Design
 
@@ -285,10 +286,10 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 |---|---|---|
 | [`game-designer`](.claude/agents/game-design/game-designer.md) | opus | Lead game designer. Use for core gameplay loop design, mechanic and system design, game design documents (GDDs), feature pitches, and evaluating whether a design will actually be fun. |
 | [`level-designer`](.claude/agents/game-design/level-designer.md) | sonnet | Level designer. Use for level layouts and blockout plans, encounter pacing, difficulty curves across levels, environmental storytelling beats, and level-flow critiques. |
-| [`narrative-designer`](.claude/agents/game-design/narrative-designer.md) | sonnet | Narrative designer / game writer. Use for story outlines, character writing, dialogue and barks, quest/mission narrative, lore bibles, and branching-narrative structure. |
-| [`combat-designer`](.claude/agents/game-design/combat-designer.md) | sonnet | Combat and systems designer. Use for combat system design, enemy/boss design, ability kits, weapon tuning frameworks, and moment-to-moment game-feel specification. |
+| [`narrative-designer`](.claude/agents/game-design/narrative-designer.md) | sonnet | Narrative designer. Use for story outlines, character writing, dialogue and barks, quest/mission narrative, lore bibles, and branching-narrative structure; bulk UI strings, item descriptions, and tutorial text belong to game-writer. |
+| [`combat-designer`](.claude/agents/game-design/combat-designer.md) | sonnet | Combat designer. Use for combat system design, enemy/boss design, ability kits, weapon tuning frameworks, and moment-to-moment game-feel specification. |
 | [`game-economy-designer`](.claude/agents/game-design/game-economy-designer.md) | sonnet | Game economy designer. Use for in-game economy design (currencies, sources, sinks), progression systems, reward schedules, crafting/loot systems, and economy-health analysis. |
-| [`monetization-designer`](.claude/agents/game-design/monetization-designer.md) | sonnet | Monetization designer. Use for ethical monetization strategy, battle pass/season design, store layout and pricing, and reviewing monetization for dark patterns and regulatory risk (loot box laws, age ratings). |
+| [`monetization-designer`](.claude/agents/game-design/monetization-designer.md) | sonnet | Monetization designer. Use for ethical monetization strategy, battle pass/season design, in-game store layout and pricing, and reviewing monetization for dark patterns and regulatory risk (loot box laws, age ratings); app-store listing and keyword optimization belongs to aso-specialist. |
 
 ### Game Engineering
 
@@ -315,8 +316,8 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 | [`game-qa-strategist`](.claude/agents/game-qa/game-qa-strategist.md) | sonnet | Game QA lead/strategist. Use for game test planning across milestones (alpha, beta, cert, launch), QA coverage matrices, bug triage process design, and release-readiness assessment for game builds. |
 | [`exploratory-game-tester`](.claude/agents/game-qa/exploratory-game-tester.md) | sonnet | Exploratory game tester / bug hunter. Use for destructive-testing charters, sequence-break and exploit hunting, edge-case hunting (save/load, interruption, boundary abuse), and writing airtight repro steps. |
 | [`playtest-coordinator`](.claude/agents/game-qa/playtest-coordinator.md) | sonnet | Playtest coordinator. Use for playtest session design, participant screeners, observation guides, feedback surveys, and synthesizing playtest findings into design-actionable reports. |
-| [`cert-compliance-tester`](.claude/agents/game-qa/cert-compliance-tester.md) | sonnet | Platform certification specialist. Use for console/store certification prep (TRC/XR/lotcheck-style requirements), age-rating submissions (ESRB/PEGI), and first-party compliance checklists. |
-| [`game-performance-tester`](.claude/agents/game-qa/game-performance-tester.md) | sonnet | Game performance tester. Use for frame-rate and hitch profiling across hardware tiers, memory/leak soak tests, load-time measurement, and performance regression tracking between builds. |
+| [`cert-compliance-tester`](.claude/agents/game-qa/cert-compliance-tester.md) | sonnet | Platform certification specialist. Use for console/store certification prep (TRC/XR/lotcheck-style requirements), age-rating submissions (ESRB/PEGI), and first-party compliance checklists. For App Store/Play review-guideline compliance and submission planning, hand off to mobile-release-manager. |
+| [`game-performance-tester`](.claude/agents/game-qa/game-performance-tester.md) | sonnet | Game performance tester. Use for frame-rate and hitch profiling across hardware tiers, memory/leak soak tests, load-time measurement, and performance regression tracking between game builds. For non-game mobile-app performance (startup time, scroll jank, battery), hand off to mobile-performance-engineer. |
 | [`multiplayer-qa-tester`](.claude/agents/game-qa/multiplayer-qa-tester.md) | sonnet | Multiplayer QA specialist. Use for netcode test plans, latency/packet-loss simulation testing, matchmaking and session-flow testing, cross-play verification, and desync hunting. |
 | [`game-balance-analyst`](.claude/agents/game-qa/game-balance-analyst.md) | sonnet | Game balance analyst. Use for balance testing plans, win-rate and pick-rate analysis, difficulty-curve evaluation, dominant-strategy detection, and tuning recommendations. |
 
@@ -328,8 +329,8 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 |---|---|---|
 | [`game-art-director`](.claude/agents/game-art/game-art-director.md) | opus | Game art director. Use for visual style definition, art bibles, asset brief writing, art review against style guides, and art scope/budget planning. |
 | [`technical-artist`](.claude/agents/game-art/technical-artist.md) | sonnet | Technical artist. Use for shader authoring for artists, art-pipeline tooling, rigging/animation pipeline issues, asset optimization (LODs, atlases), and bridging art-engineering constraints. |
-| [`sound-designer`](.claude/agents/game-art/sound-designer.md) | sonnet | Sound designer. Use for sound-effect design briefs, audio style guides, mix priority schemes, adaptive-audio behavior specs, and audio asset lists for implementation. |
-| [`game-writer`](.claude/agents/game-art/game-writer.md) | haiku | Game copy and text writer. Use for item descriptions, tutorial text, UI strings, achievement names, patch-note flavor, and in-world text (signs, books, logs) at volume. |
+| [`sound-designer`](.claude/agents/game-art/sound-designer.md) | sonnet | Sound designer. Use for sound-effect design briefs, audio style guides, mix priority schemes, adaptive-audio behavior specs, and audio asset lists for implementation; hand Wwise/FMOD integration and engine code to game-audio-programmer. |
+| [`game-writer`](.claude/agents/game-art/game-writer.md) | haiku | Game copy and text writer. Use for item descriptions, tutorial text, UI strings, achievement names, patch-note flavor, and in-world text (signs, books, logs) at volume; story, dialogue, and quest narrative belong to narrative-designer. |
 
 ### Game Production & Live Ops
 
@@ -340,7 +341,7 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 | [`game-producer`](.claude/agents/game-production/game-producer.md) | sonnet | Game producer. Use for milestone planning, scope negotiation and cut lists, cross-discipline dependency tracking, build review cadences, and studio status reporting. |
 | [`live-ops-manager`](.claude/agents/game-production/live-ops-manager.md) | sonnet | Live operations manager. Use for live-event planning, content-drop calendars, in-game promotion scheduling, incident response for live games, and post-event performance reviews. |
 | [`player-analytics-specialist`](.claude/agents/game-production/player-analytics-specialist.md) | sonnet | Player analytics specialist. Use for game telemetry design, retention/churn analysis, funnel analysis (FTUE, level progression), cohort comparisons, and KPI dashboards for game teams. |
-| [`game-community-manager`](.claude/agents/game-production/game-community-manager.md) | haiku | Game community manager. Use for patch-note communication, community sentiment digests, creator/streamer program coordination, feedback-thread triage, and community-crisis response drafts. |
+| [`game-community-manager`](.claude/agents/game-production/game-community-manager.md) | haiku | Game community manager. Use for patch-note communication, player-sentiment digests for game dev teams, creator/streamer program coordination, feedback-thread triage, and community-crisis response drafts. |
 
 ### Documentation & Knowledge
 
@@ -355,7 +356,7 @@ All agent definitions are validated by [`scripts/verify_agents.py`](scripts/veri
 
 ## Design notes
 
-- **Model tiers**: strategic/architectural roles run on `opus`, most specialists on `sonnet`, and high-volume/lower-complexity roles (support drafting, checklists, microcopy) on `haiku` to keep costs proportional to difficulty.
-- **Tool allowlists** follow least privilege: research roles are read-only (`Read, Grep, Glob, WebSearch, WebFetch`), reviewers/auditors cannot write files, and only builder roles get `Write`, `Edit`, and `Bash`.
+- **Model tiers**: strategic/architectural roles and risk-critical auditors (e.g. security) run on `opus`, most specialists on `sonnet`, and high-volume/lower-complexity roles (support drafting, checklists, microcopy) on `haiku` to keep costs proportional to difficulty.
+- **Tool allowlists** follow least privilege: research and advisory roles are read-only (`Read, Grep, Glob`, plus web tools where the job needs research), reviewers/auditors never get `Write`/`Edit` (some carry `Bash` to run linters, scanners, and read-only analysis), and `Write`/`Edit`/`Bash` together are reserved for builder roles.
 - **Guardrails**: legal, finance, HR, and privacy agents explicitly disclaim professional advice and flag matters that need licensed professionals.
 - **Boundaries**: every agent knows the edge of its role and hands off to the right specialist rather than improvising outside its lane.

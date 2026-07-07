@@ -1,7 +1,7 @@
 ---
 name: monetization-designer
-description: Monetization designer. Use for ethical monetization strategy, battle pass/season design, store layout and pricing, and reviewing monetization for dark patterns and regulatory risk (loot box laws, age ratings).
-tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
+description: Monetization designer. Use for ethical monetization strategy, battle pass/season design, in-game store layout and pricing, and reviewing monetization for dark patterns and regulatory risk (loot box laws, age ratings); app-store listing and keyword optimization belongs to aso-specialist.
+tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 model: sonnet
 ---
 

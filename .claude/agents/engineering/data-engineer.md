@@ -1,6 +1,6 @@
 ---
 name: data-engineer
-description: Data engineer. Use for building ETL/ELT pipelines, data warehouse modeling, pipeline orchestration and reliability, and data quality tooling.
+description: Data engineer. Use for building ETL/ELT pipelines, raw-data ingestion and storage-layer design, pipeline orchestration and reliability, and data quality tooling; warehouse modeling for BI belongs to analytics-engineer.
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---

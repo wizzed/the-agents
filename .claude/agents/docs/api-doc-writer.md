@@ -1,7 +1,7 @@
 ---
 name: api-doc-writer
 description: API documentation specialist. Use for API reference docs, endpoint descriptions, authentication guides, code samples in multiple languages, and API changelog writing.
-tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
+tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch
 model: sonnet
 ---
 
