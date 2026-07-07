@@ -14,6 +14,25 @@ Clone this repo (or copy `.claude/agents/` into your project), then Claude Code 
 
 or let Claude delegate automatically based on each agent's `description`. Every agent file is plain Markdown with YAML frontmatter — edit them to fit your company's context, and run `python3 scripts/verify_agents.py` afterwards to re-validate the roster.
 
+### Importing just what you need
+
+You probably don't need all 131 agents in one project. The interactive importer asks a few questions about what you're building and which business functions you want help with, then copies only the matching agents into your project's `.claude/agents/`:
+
+```bash
+python3 scripts/import_agents.py --dest ~/my-project
+```
+
+Non-interactive modes for scripts and CI:
+
+```bash
+python3 scripts/import_agents.py --list                                        # see categories and agents
+python3 scripts/import_agents.py --all --dest ~/my-project                     # everything
+python3 scripts/import_agents.py --categories mobile,qa --dest ~/my-project
+python3 scripts/import_agents.py --agents ios-engineer,aso-specialist --dest ~/my-project
+```
+
+Existing files are never overwritten unless you pass `--force`; add `--dry-run` to preview what would be copied.
+
 ## Verification
 
 All agent definitions are validated by [`scripts/verify_agents.py`](scripts/verify_agents.py), which checks that every file:
